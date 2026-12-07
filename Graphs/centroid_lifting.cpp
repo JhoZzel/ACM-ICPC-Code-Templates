@@ -1,5 +1,5 @@
 // Centroid Lifting
-// Supports tree queries using centroid decomposition and lifting
+// Supports tree queries using centroid decomposition and lifting and LCA(O(1))
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -27,38 +27,45 @@ const int LOG = 20;
 
 int n,q;
 int a[N], h[N];
-int timer, tin[N], tout[N];
-int up[N][LOG];
+int tin[N];
+int ST[2 * N][LOG];
+vector<int> euler;
 
 bool block[N];
 int sz[N], pi[N];
 FenwickTree cnt[N], cnt_p[N];
 vector<int> G[N];
 
-void pre_dfs(int u, int p) {
-	tin[u] = timer++;
-	up[u][0] = p;
-	for (int j = 1; j < LOG; j++) {
-		up[u][j] = up[up[u][j - 1]][j - 1];
+int f(int u, int v) {
+	return (h[u] < h[v]) ? u : v;
+}
+
+void build() {
+	int m = euler.size();
+	for (int i = 0; i < m; i++) ST[i][0] = euler[i];
+	for (int j = 1, d = 1; 2 * d <= m; j++, d <<= 1) {
+		for (int i = 0; i + 2 * d <= m; i++) {
+			ST[i][j] = f(ST[i][j - 1], ST[i + d][j - 1]);
+		}
 	}
+}
+
+void pre_dfs(int u, int p) {
+	tin[u] = euler.size();      
+	euler.push_back(u);
 	for (int v : G[u]) if (v != p) {
 		h[v] = h[u] + 1;
 		pre_dfs(v, u);
+		euler.push_back(u);
 	}
-	tout[u] = timer++;
 }
 
-bool is_ancestor(int u, int v) {
-	return tin[u] <= tin[v] and tout[u] >= tout[v];
-}
-
-int lca(int u, int v) {
-	if (is_ancestor(u, v)) return u;
-	if (is_ancestor(v, u)) return v;
-	for (int j = LOG - 1; j >= 0; j--) {
-		if (!is_ancestor(up[u][j], v)) u = up[u][j];
-	}
-	return up[u][0];
+int lca(int u, int v) { 
+	int l = tin[u], r = tin[v];
+	if (l > r) swap(l, r);
+	int k = __lg(r - l + 1);
+	int d = (1 << k);
+	return f(ST[l][k], ST[r - d + 1][k]);
 }
 
 int dis(int u, int v) {
@@ -146,7 +153,7 @@ int main() {
 	}
 
 	pre_dfs(0, 0);
-
+	build();
 	decompose(0, -1, n);
 	
 	ll last = 0;
