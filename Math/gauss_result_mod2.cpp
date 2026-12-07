@@ -1,36 +1,5 @@
-/**
- * ============================================================================
- * ELIMINACIÓN DE GAUSS-JORDAN EN GF(2) (Módulo 2 / XOR)
- * ============================================================================
- * 
- * RESTRICCIONES Y DETALLES TÉCNICOS: 
- * - Diseñada para matrices CUADRADAS (N x N) con elementos booleanos (0 o 1).
- * - Utiliza `bitset` para paralelizar operaciones a nivel de bits. Esto requiere
- *   definir un límite máximo `MAXN` en tiempo de compilación.
- * 
- * INTERPRETACIÓN DE LOS RESULTADOS (GaussResultGF2):
- * 
- * 1. Rango (rnk):
- *    - Si `rnk == n`: La matriz es de RANGO COMPLETO.
- *      -> Es INVERTIBLE.
- *      -> Las filas/columnas son linealmente independientes.
- *    - Si `rnk < n`: La matriz es SINGULAR.
- *      -> Existen redundancias lógicas (ej. un estado se puede alcanzar 
- *         combinando XORs de otros estados).
- * 
- * 2. Determinante (det):
- *    - En GF(2) el determinante solo puede ser 1 (invertible) o 0 (singular).
- *    - NO HAY CAMBIOS de signo al intercambiar filas, ya que 1 == -1 (mod 2).
- * 
- * 3. Inversa (inv):
- *    - Contiene la matriz inversa A^-1 tal que (A * A^-1) ^ Matriz Identidad = 0.
- *    - Válida únicamente si `rnk == n`.
- * 
- * COMPLEJIDAD (Usando Bitsets):
- * - Tiempo: O(N^3 / 64) -> Extremadamente rápido para N hasta 2^12 ~ 1063ms.
- * - Memoria: O(N^2 / 64)
- * ============================================================================
- */
+// Gauss-Jordan over GF(2)
+// Solves and analyzes binary matrices using XOR operations
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -68,7 +37,7 @@ GaussResult gauss_jordan(int n, vector<bitset<MAXN>>& A) {
 			swap(aug[rnk], aug[p]);
 		}
 
-		// Aniquilamos los 1s en la columna 'c' de las demás filas
+		// Remove the 1s in column 'c' from all other rows.
 		for (int i = 0; i < n; i++) {
 			if (i != rnk and aug[i][c]) {
 				aug[i] ^= aug[rnk]; // XOR en toda la fila en un solo golpe de reloj

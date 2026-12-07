@@ -14,9 +14,9 @@ ull mul(ull a, ull b, ull M) {
 
 ull bpow(ull a, ull e, ull mod) {
 	ull r = 1;
-    for (; e; a = mul(a, a, mod), e >>= 1) {
-        if (e & 1) r = mul(r, a, mod);
-    }
+	for (; e; a = mul(a, a, mod), e >>= 1) {
+		if (e & 1) r = mul(r, a, mod);
+	}
 	return r;
 }
 
@@ -51,21 +51,21 @@ vector<ull> factor(ull n) {
 	return l;
 }
 
-vector<ull> divisors(ull n) {
+vector<ull> divisors(ull n) { 
 	vector<ull> pr = factor(n);
-    sort(all(pr));
-    vector<ull> D = {1};
-    for (int i = 0; i < sz(pr); ) {
-        int j = i;
-        while(j < sz(pr) and pr[i] == pr[j]) j++;
-        int k = j - i;
-        i = j;
-        int cur = sz(D);
-        ll pw = 1;
-        for (int x = 1; x <= k; x++) {
-            pw *= pr[i - 1];
-            for (int u = 0; u < cur; u++) D.push_back(D[u] * pw); 
-        }
-    }
-    return D;
+	sort(all(pr));
+	vector<ull> D = {1};
+	for (int i = 0; i < sz(pr); ) {
+		int j = i;
+		while(j < sz(pr) and pr[i] == pr[j]) j++;
+		int k = j - i;
+		i = j;
+		int cur = sz(D);
+		ll pw = 1;
+		for (int x = 1; x <= k; x++) {
+			pw *= pr[i - 1];
+			for (int u = 0; u < cur; u++) D.push_back(D[u] * pw); 
+		}
+	}
+	return D;
 }

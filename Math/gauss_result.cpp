@@ -1,3 +1,6 @@
+// Gauss-Jordan over a prime field
+// Solves and analyzes square matrices modulo 998244353
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -9,48 +12,6 @@ using vl = vector<ll>;
 using vvl= vector<vl>;
 
 const int MOD = 998244353; // primo
-
-/**
- * ============================================================================
- * ELIMINACIÓN DE GAUSS-JORDAN (Módulo 998244353)
- * ============================================================================
- * 
- * RESTRICCIÓN IMPORTANTE: 
- * Esta plantilla está diseñada específicamente para matrices CUADRADAS (N x N).
- * 
- * INTERPRETACIÓN DE LOS RESULTADOS (GaussResult):
- * 
- * 1. Rango (rnk):
- *    - Si `rnk == n`: La matriz es de RANGO COMPLETO. 
- *      -> Es INVERTIBLE.
- *      -> Su determinante es distinto de cero (det != 0).
- *      -> Un sistema de ecuaciones Ax = b tendría una SOLUCIÓN ÚNICA.
- *    - Si `rnk < n`: La matriz es SINGULAR.
- *      -> NO es invertible (la matriz `inv` estará llena de ceros o no será válida).
- *      -> Su determinante es cero (det == 0).
- *      -> Un sistema Ax = b tendría infinitas soluciones o ninguna (dependiendo de b).
- *    - Si `rnk == n - 1` (Caso especial común): 
- *      -> La dimensión del espacio nulo (kernel) es exactamente 1. 
- *      -> Significa que hay exactamente 1 variable libre si estuviéramos resolviendo Ax = 0.
- * 
- * 2. Determinante (det):
- *    - Calculado módulo 998244353. Si el determinante es 0, la matriz no tiene inversa.
- * 
- * 3. Inversa (inv):
- *    - Solo tiene sentido y es correcta si `rnk == n`.
- *    - Contiene la matriz inversa A^-1 tal que (A * A^-1) % MOD = Matriz Identidad.
- * 
- * GUÍA DE USO:
- * 1. Declara tu matriz N x N: `vvl a(n, vl(n));`
- * 2. Llénala con tus valores.
- * 3. Llama a la función: `GaussResult gs = gauss_jordan(a);`
- * 4. Valida si es invertible comprobando el rango: `if (gs.rnk == n) { ... }`
- * 
- * COMPLEJIDAD:
- * - Tiempo: O(N^3)
- * - Memoria: O(N^2)
- * ============================================================================
- */
 
 struct GaussResult {
 	int rnk;

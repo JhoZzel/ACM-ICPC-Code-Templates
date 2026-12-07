@@ -1,3 +1,6 @@
+// KMP Automaton
+// Builds the prefix automaton for pattern matching
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -27,7 +30,7 @@ int main() {
 	int n;
 	string t;
 	cin >> n >> t;
-	
+
 	int m = t.size();
 
 	vector<int> p = kmp(t);
@@ -63,7 +66,7 @@ int main() {
 	ll ans = 0;
 	for (int j = 0; j <= m; j++) ans += dp[n][j][1];
 	ans %= MOD;
-	
+
 	cout << ans << "\n";
 
 	return 0;

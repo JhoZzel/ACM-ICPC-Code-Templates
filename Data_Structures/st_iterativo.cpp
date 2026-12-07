@@ -1,3 +1,6 @@
+// Iterative Segment Tree
+// Segment tree implementation using an iterative layout
+
 struct node {
 	ll mn;
 	node() : mn(INF) {}

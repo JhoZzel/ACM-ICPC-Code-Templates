@@ -1,3 +1,6 @@
+// Bernoulli Numbers
+// Computes Bernoulli numbers using modular arithmetic
+
 #include <bits/stdc++.h>
 using namespace std;
 

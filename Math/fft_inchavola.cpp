@@ -18,9 +18,9 @@ struct FFT {
 	u r[1+(2<<LG)];
 	constexpr u m(u a, u b) {
 		uu k = uu(a)*b;
-		#define op(g) g*(g*p+2)
+#define op(g) g*(g*p+2)
 		k += u(k) * (op(op(op(op(op(-p)))))) * uu(p);
-		#undef op
+#undef op
 		return u(k>>(8*sizeof(u)));
 	}
 	constexpr u red(u k, u a) { return a-k*(a>=k); }
@@ -39,17 +39,17 @@ struct FFT {
 			v[i] = i<SZ(as) ? u(as[i]) : 0,
 			v[i+n] = i<SZ(bs) ? u(bs[i]) : 0;
 		for(auto s:{v,v+n})
-		dforsn(j, 2, n+1) for(int k=j&-j; k/=2;) forsn(i, j-k, j)
-			x=s[i], y=s[i-k],
-			s[i-k] = red(2*p, x+y),
-			s[i] = m(2*p+y-x, r[3*k-j+i]);
-		forn(i, n) v[i] = m(v[i], v[i+n]);
-		forsn(j, 2, n+1) for(int k=1; !(k&j); k*=2) forsn(i, j-k, j)
-			x = m(v[i], r[3*k+j-i]),
-			y = red(2*p, v[i-k]),
-			v[i-k]=x+y, v[i]=2*p+y-x;
-		forn(i, c) v[i] = red(p, m(v[i], h));
-		return vector<ll>(v, v+c);
+			dforsn(j, 2, n+1) for(int k=j&-j; k/=2;) forsn(i, j-k, j)
+				x=s[i], y=s[i-k],
+				s[i-k] = red(2*p, x+y),
+				s[i] = m(2*p+y-x, r[3*k-j+i]);
+				forn(i, n) v[i] = m(v[i], v[i+n]);
+				forsn(j, 2, n+1) for(int k=1; !(k&j); k*=2) forsn(i, j-k, j)
+					x = m(v[i], r[3*k+j-i]),
+					  y = red(2*p, v[i-k]),
+					  v[i-k]=x+y, v[i]=2*p+y-x;
+				forn(i, c) v[i] = red(p, m(v[i], h));
+				return vector<ll>(v, v+c);
 	}
 };
 
@@ -70,8 +70,8 @@ vector<ll> conv_big(const vector<ll> &as, const vector<ll> &bs) {
 // For modular convolutions modulo an arbitrary 32-bit modulus:
 vector<ll> conv_sunzi(const vector<ll> &v1, const vector<ll> &v2, ll m) {
 	const uint64_t inv = 2703402103339935109ull,
-		mod1 = (1ull<<62)-(18ull<<32)+1,
-		mod2 = (1ull<<62)-(76ull<<32)+1;
+	      mod1 = (1ull<<62)-(18ull<<32)+1,
+	      mod2 = (1ull<<62)-(76ull<<32)+1;
 	static_assert(__uint128_t(inv)*mod2%mod1 == (-mod1)%mod1);
 	static uint64_t v[2<<LG];
 	static FFT<uint64_t, __uint128_t, mod1, 3> fft1;

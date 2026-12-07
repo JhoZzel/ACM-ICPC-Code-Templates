@@ -1,3 +1,6 @@
+// Circle Geometry
+// Basic operations on circles and complex points
+
 #include <bits/stdc++.h>
 using namespace std;
 

@@ -1,3 +1,6 @@
+// Dynamic Square Root Decomposition
+// Block decomposition for a sequence with dynamic size
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -55,7 +58,7 @@ void rebuild() {
 }
 
 void add(int i, int x) {
-	for (Block &b : big) {
+	for (Block &b : big) { // por referencia!!
 		if (i <= b.cnt()) {
 			b.add(i, x);
 			break;
@@ -65,7 +68,7 @@ void add(int i, int x) {
 }
 
 int remove(int i) {
-	for (Block &b : big) {
+	for (Block &b : big) { 
 		if (i < b.cnt()) {
 			return b.remove(i);
 		} 

@@ -58,14 +58,14 @@ struct Dinic {
 };
 
 // MVC
-// 1. Nodos de la partición IZQUIERDA (L) que NO están en leftOfMinCut
+// 1. Nodes in the LEFT partition (L) that are NOT in leftOfMinCut.
 for (int i = 1; i <= N; i++) { // asumiendo nodos de L van de 1 a N
     if (!d.leftOfMinCut(i)) {
         mvc.push_back(i);
     }
 }
 
-// 2. Nodos de la partición DERECHA (R) que SÍ están en leftOfMinCut
+// 2. Nodes in the RIGHT partition (R) that ARE in leftOfMinCut.
 for (int j = N + 1; j <= N + M; j++) { // asumiendo nodos de R van de N+1 a N+M
     if (d.leftOfMinCut(j)) {
         mvc.push_back(j);

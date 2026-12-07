@@ -1,3 +1,6 @@
+// Finite Field Extension
+// Arithmetic for polynomial extensions over a prime field
+
 #include <bits/stdc++.h>
 using namespace std;
 

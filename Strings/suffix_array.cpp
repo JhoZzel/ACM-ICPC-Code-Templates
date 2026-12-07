@@ -57,8 +57,8 @@ vector<int> suffix_array(string &s) {
 	vector<int> a(n), c(n);
 	iota(all(a), 0);
 	sort(all(a), [&](int i, int j) {
-		return s[i] < s[j];
-	});
+			return s[i] < s[j];
+			});
 	c[a[0]] = 0;
 	for (int i = 1; i < n; i++) {
 		c[a[i]] = c[a[i - 1]] + (s[a[i - 1]] != s[a[i]]);
@@ -90,11 +90,11 @@ vector<int> suffix_array(string &s) {
 int cnt_str(string &s, vector<int> &suf, string &p) { // online queries patterns matching
 	if (sz(p) > sz(s)) return 0;
 	auto L = lower_bound(suf.begin() + 1, suf.end(), p, [&](int id, const string& pat) {
-		return s.compare(id, sz(pat), pat) < 0;
-	});
+			return s.compare(id, sz(pat), pat) < 0;
+			});
 	auto R = upper_bound(suf.begin() + 1, suf.end(), p, [&](const string& pat, int id) {
-		return s.compare(id, sz(pat), pat) > 0;
-	});
+			return s.compare(id, sz(pat), pat) > 0;
+			});
 	return R - L;
 }
 

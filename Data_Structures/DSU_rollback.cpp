@@ -1,73 +1,34 @@
 // DSU - rollback
 //
 
-const int N = 2e5 + 5;
+struct DSU {
+	int n;
+	vector<int> par, sub;
+	vector<pair<int,int>> H; // history
+	DSU(int n): n(n) {
+		par.resize(n);
+		sub.assign(n, 1);
+		iota(all(par), 0);
+	}
+	int get(int a) { // must not do compression
+		return (a == par[a]) ? a : get(par[a]);
+	}
+	bool join(int a, int b) {
+		a = get(a); 
+		b = get(b);
+		if (a == b) return 0;
+		if (sub[a] < sub[b]) swap(a, b);
+		par[b] = a;
+		sub[a] += sub[b];
+		H.emplace_back(a, b);
+		return 1;
+	}
+	void rollback() {
+		auto [a, b] = H.back();
+		H.pop_back();
+		par[b] = b;
+		sub[a] -= sub[b];
+	}
+};
 
-int n,q;
-int nComp;
-int sz[N];
-int par[N];
 
-stack<int> checkpoints;
-stack<vector<pair<int&, int>>> history;
-
-void init() {
-    for (int i = 0; i < n; i++) {
-        sz[i] = 1;
-        par[i] = i;
-    }
-    nComp = n;
-}
-
-int get(int a) {
-    return (a == par[a]) ? a : get(par[a]);
-}
-
-void merge(int a, int b) {
-    a = get(a); b = get(b);
-    if (a == b) return;
-    if (sz[a] < sz[b]) swap(a, b);
-
-    vector<pair<int&, int>> changes;
-    changes.emplace_back(par[b], par[b]);
-    changes.emplace_back(sz[a], sz[a]);
-    changes.emplace_back(nComp, nComp);
-    history.emplace(changes);
-
-    par[b] = a;
-    sz[a] += sz[b];
-    nComp -= 1;
-}
-
-int main() {
-    cin.tie(0) -> sync_with_stdio(0);
-
-    cin >> n >> q;
-
-    init();
-    
-    while(q--) {
-        string op; cin >> op;
-        if (op == "union") {
-            int u,v;
-            cin >> u >> v;
-            u--; v--;
-            merge(u, v);
-            cout << nComp << "\n";
-        } else if (op == "persist") {
-            checkpoints.emplace(history.size());
-        } else {
-            assert(!checkpoints.empty());
-            while((int)history.size() > checkpoints.top()) {
-                for (auto [x, y] : history.top()) {
-                    x = y;
-                }
-                history.pop();
-            }
-            checkpoints.pop();
-            cout << nComp << "\n";
-        }
-    }
-    
-    return 0;
-}

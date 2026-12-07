@@ -1,3 +1,6 @@
+// Alien Trick
+// Optimizes a DP with a penalty and binary search on the answer
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -81,4 +84,3 @@ int main() {
 
 	return 0;
 }
-

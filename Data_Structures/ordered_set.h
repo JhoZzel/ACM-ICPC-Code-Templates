@@ -1,3 +1,6 @@
+// Ordered Set
+// GNU PBDS ordered set with order statistics
+
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>
@@ -31,3 +34,12 @@ struct ord_ms {
 		S.clear();
 	}
 };
+
+
+// 1. order_of_key(k)
+// Retorna la CANTIDAD de elementos que son ESTRICTAMENTE MENORES que 'k'.
+// Equivalent to lower_bound, but returns an int index instead of an iterator.
+// ==========================================
+// 2. find_by_order(k)
+// Returns an iterator to the k-th smallest element (0-indexed).
+// It is equivalent to array[k] for a sorted array.

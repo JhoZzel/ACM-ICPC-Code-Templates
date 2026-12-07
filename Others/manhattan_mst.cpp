@@ -1,3 +1,6 @@
+// Manhattan Minimum Spanning Tree
+// Constructs an MST under Manhattan distance
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -39,8 +42,8 @@ vector<tuple<int,int,int>> manhattanMST(vector<pt> a) { // grafo candidato a ser
 	vector<tuple<int,int,int>> edges;
 	for (int k = 0; k < 4; k++) {
 		sort(all(id), [&](int i, int j) {
-			return (a[i] - a[j]).x < (a[j] - a[i]).y;
-		});
+				return (a[i] - a[j]).x < (a[j] - a[i]).y;
+				});
 		map<int, int> sweep;
 		for (int i : id) {
 			for (auto it = sweep.lower_bound(-a[i].y); it != sweep.end(); sweep.erase(it++)) {
@@ -68,12 +71,12 @@ pt read() {
 
 int main() {
 	cin.tie(0) -> sync_with_stdio(0);
-	
+
 	int n; cin >> n;
 	vector<pt> a(n);
 	for (pt &p : a) p = read();
 	auto edges = manhattanMST(a);
-	
+
 	// Building real MST
 	sort(all(edges));
 	ll ans = 0;
@@ -93,4 +96,3 @@ int main() {
 }
 
 // https://judge.yosupo.jp/submission/405024
-

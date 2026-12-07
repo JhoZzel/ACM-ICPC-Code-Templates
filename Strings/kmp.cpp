@@ -1,7 +1,7 @@
 // KMP
 //
 
-// Para cada i, lps[i] es la longitud máxima de un prefijo propio (no puede tomar todo) que también es sufijo del substring s[0..i].
+// For each i, lps[i] is the longest proper prefix that is also a suffix of s[0..i].
 
 vector<int> kmp(string &s) { 
     int n = s.size();
