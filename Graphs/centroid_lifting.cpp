@@ -1,3 +1,6 @@
+// Centroid Lifting
+// Supports tree queries using centroid decomposition and lifting
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -172,6 +175,5 @@ int main() {
 
 // https://www.luogu.com.cn/problem/P6329
 // O(qlog^2n)
-// 1. Actualización puntual del peso de un nodo.
+// 1. Point update of a node weight.
 // 2. Suma de pesos de todos los nodos a distancia <= K desde u
-

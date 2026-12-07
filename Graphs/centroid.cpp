@@ -1,3 +1,6 @@
+// Centroid Decomposition
+// Decomposes a tree around recursively selected centroids
+
 #include<bits/stdc++.h>
 using namespace std;
 

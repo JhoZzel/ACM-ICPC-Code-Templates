@@ -18,57 +18,57 @@ map<int, int> mp[N];
 vector<int> G[N];
 
 int get(int u) {
-    return (u == par[u]) ? u : par[u] = get(par[u]);
+	return (u == par[u]) ? u : par[u] = get(par[u]);
 }
 
 void merge(int u, int v) {
-    u = get(u); v = get(v);
-    if (mp[u].size() > mp[v].size()) swap(u, v);
-    for (auto [c, f] : mp[u]) { 
-        mp[v][c] += f;
-        if (mp[v][c] == mx[v]) sum[v] += c;
-        else if (mp[v][c] > mx[v]) {
-            mx[v] = mp[v][c];
-            sum[v] = c;
-        }
-    }
-    mp[u].clear();
-    par[u] = v;
+	u = get(u); v = get(v);
+	if (mp[u].size() > mp[v].size()) swap(u, v);
+	for (auto [c, f] : mp[u]) { 
+		mp[v][c] += f;
+		if (mp[v][c] == mx[v]) sum[v] += c;
+		else if (mp[v][c] > mx[v]) {
+			mx[v] = mp[v][c];
+			sum[v] = c;
+		}
+	}
+	mp[u].clear();
+	par[u] = v;
 }
 
 void dfs(int u, int p = 0) { 
-    for (int v : G[u]) if (v != p) {
-        dfs(v, u);
-        merge(u, v);
-    }
-    ans[u] = sum[get(u)];
+	for (int v : G[u]) if (v != p) {
+		dfs(v, u);
+		merge(u, v);
+	}
+	ans[u] = sum[get(u)];
 }
 
 int main() {
-    cin.tie(0) -> sync_with_stdio(0);
+	cin.tie(0) -> sync_with_stdio(0);
 
-    cin >> n;
-    for (int i = 0; i < n; i++) {
-        cin >> c[i];
-        par[i] = i;
-        mx[i] = 1;
-        mp[i][c[i]]++;
-        sum[i] = c[i];
-    }
+	cin >> n;
+	for (int i = 0; i < n; i++) {
+		cin >> c[i];
+		par[i] = i;
+		mx[i] = 1;
+		mp[i][c[i]]++;
+		sum[i] = c[i];
+	}
 
-    for (int i = 1; i < n; i++) {
-        int u,v;
-        cin >> u >> v;
-        u--; v--;
-        G[u].emplace_back(v);
-        G[v].emplace_back(u);
-    }
-    
-    dfs(0);
-    for (int i = 0; i < n; i++) {
-        cout << ans[i] << ' ';
-    }
+	for (int i = 1; i < n; i++) {
+		int u,v;
+		cin >> u >> v;
+		u--; v--;
+		G[u].emplace_back(v);
+		G[v].emplace_back(u);
+	}
 
-    return 0;
+	dfs(0);
+	for (int i = 0; i < n; i++) {
+		cout << ans[i] << ' ';
+	}
+
+	return 0;
 }
 
