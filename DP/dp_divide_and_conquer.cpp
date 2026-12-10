@@ -9,7 +9,7 @@ const int N = 3000 + 5;
 int n,K;
 int a[N];
 int pre[N];
-ll dp[N][2];
+ll dp[N][2]; // O(n^2 K) -> O(nK logK)
 
 // DP Divide and Conquer:
 // opt(i - 1, k) <= opt(i, k)
